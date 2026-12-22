@@ -1,0 +1,75 @@
+/* Brand variables come from doordash.css and instacart.css, scoped by data-brand. */
+
+.membership-savings-banner {
+  background: var(--banner-background);
+  color: var(--banner-text);
+  border: 1px solid color-mix(in srgb, var(--banner-accent) 25%, transparent);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 360px;
+}
+
+.membership-savings-banner__tag {
+  color: var(--banner-accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.membership-savings-banner__headline {
+  color: var(--banner-heading);
+  font-size: 18px;
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+
+.membership-savings-banner__body {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.membership-savings-banner__row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid color-mix(in srgb, var(--banner-text) 12%, transparent);
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.membership-savings-banner__label {
+  color: var(--banner-text);
+}
+
+.membership-savings-banner__original {
+  color: var(--fee-original-text);
+}
+
+.membership-savings-banner__new {
+  color: var(--fee-new-text);
+  font-weight: 500;
+}
+
+.membership-savings-banner__note {
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.membership-savings-banner__cta {
+  background: var(--cta-background);
+  color: var(--cta-text);
+  border: none;
+  border-radius: 20px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.membership-savings-banner__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

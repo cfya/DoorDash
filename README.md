@@ -55,6 +55,40 @@ Instacart used nested `value` tokens in the Tokens Studio export:
 
 - [`doordash.css`](./doordash.css) — DoorDash brand variables.
 - [`instacart.css`](./instacart.css) — Instacart brand variables.
+- [`MembershipSavingsBanner.tsx`](./MembershipSavingsBanner.tsx) — one banner component for both brands.
+- [`MembershipSavingsBanner.css`](./MembershipSavingsBanner.css) — layout styles that read the shared variables.
+
+## MembershipSavingsBanner
+
+This merges the two legacy banner components (DoorDash DashPass and Instacart+) into one component. The legacy TSX file was removed; it remains in git history.
+
+### Inputs
+
+- `brand`: `"doordash" | "instacart"`. Sets `data-brand`, which selects the matching variable block.
+- `membershipStatus`: `"member" | "non-member"`.
+- `fees`: `{ type: "delivery" | "service", originalPrice, membershipPrice }[]`.
+- `ctaLabel` (optional), `onJoin` (optional).
+
+### Decisions
+
+- Tags are `DashPass+` and `Instacart+`. Brand copy lives in one lookup, `BRAND_COPY`.
+- Struck-out original fees are kept for both brands, with a screen-reader "Was" prefix.
+- A $0 fee shows as "Free" for both brands (accessibility).
+- Savings are the sum of `max(originalPrice - membershipPrice, 0)` across fees.
+- Colors come only from CSS variables, never hex values in the component.
+
+### Prompt excerpt
+
+> Merge the DoorDash and Instacart membership banners into one `MembershipSavingsBanner`. Keep the member and non-member states, the struck-out fees, and the savings headline. Use `Pass+` tags (`DashPass+`, `Instacart+`). Show $0 as "Free". Colors come from the shared variable names. Delete both legacy components.
+
+### Checks
+
+- [ ] Both brands render from one component (`brand` switches tag, CTA and colors)
+- [ ] Non-member state shows the join CTA; member state shows the applied note
+- [ ] Struck-out fees render with the original price and a "Was" prefix for screen readers
+- [ ] $0 fees render as "Free"
+- [ ] No hex values in `MembershipSavingsBanner.css` or the component
+- [ ] Visual check in both brands and a screen reader pass (not yet run)
 
 ## Follow-up color adjustment
 
