@@ -25,6 +25,8 @@ def price(x):
 def expected_wording(fee):
     if fee['membershipPrice'] < fee['originalPrice']:
         return f"Was {price(fee['originalPrice'])} now {price(fee['membershipPrice'])}"
+    if fee['membershipPrice'] > fee['originalPrice']:
+        return f"Membership price {price(fee['membershipPrice'])}, regular price {price(fee['originalPrice'])}"
     return f"No change with membership: {price(fee['originalPrice'])}"
 
 ELEMENTS = [
@@ -62,13 +64,13 @@ notes = [
  ['MembershipSavingsBanner QA: DoorDash and Instacart'],
  [''],
  ['Source', 'Banner markup from MembershipSavingsBanner.tsx, rendered in Chrome with doordash.css, instacart.css and MembershipSavingsBanner.css.'],
- ['Combinations', 'All 40 carts in data/checkout_carts_export.csv, each rendered for both brands = 80 banners. Each cart has one membership state (member or non-member).'],
- ['Phone widths', '320px, 360px and 390px viewports = 240 banner checks.'],
+ ['Combinations', 'All 40 carts in data/checkout_carts_export.csv, each rendered for both brands = 80 banners, plus one synthetic test cart (TEST-HIGHER, membership price above original) for both brands = 82 banners. Each cart has one membership state.'],
+ ['Phone widths', '320px, 360px and 390px viewports = 246 banner checks.'],
  ['Contrast rule', 'WCAG 2.x AA: 4.5:1 for normal text; 3:1 for large text (24px+, or 18.66px+ at weight 700+). Weights here are 400/500, so all text is normal text.'],
  ['Size rule (this sheet)', 'Tag and member note: 12px minimum. Headline: 18px. Body, fee labels, prices and button: 14px minimum. Button text uses 13.33px browser default unless set.'],
  ['Touch rule', 'WCAG 2.5.8 AA: pointer targets at least 24 x 24 CSS px.'],
  ['Phone rule', 'Pass when the banner and each fee row fit the viewport width with no horizontal overflow, and each fee value is on one line.'],
- ['Fee wording rule', 'Pass when a fee row reads exactly "Was $X now Y" (reduced, Free when Y is $0) or "No change with membership: $X" (unchanged). Checked from the text the browser renders, including hidden screen-reader text.'],
+ ['Fee wording rule', 'Pass when a fee row reads exactly "Was $X now Y" (reduced, Free when Y is $0), "No change with membership: $X" (unchanged), or "Membership price $Y, regular price $X" (membership price above the original). Checked from the text the browser renders, including hidden screen-reader text.'],
  ['Caveat', 'Measurements come from headless Chrome, not a device. Screen-reader output was not tested by a person or a screen reader.'],
 ]
 for r in notes: ws.append(r)

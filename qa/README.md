@@ -51,39 +51,51 @@ The automated fee-wording check confirms the text. The hand check confirms that 
 
 ## Results (current)
 
-- **Contrast:** the tag fails on both brands (DoorDash about 3.4:1, Instacart about 2.5:1). The closest pass is the DoorDash button at 4.5113:1, which is only 0.0113 above the line.
-- **Text size:** the join and try buttons render at 13.33px (browser default) and fail the 14px rule. That's 32 banners: 16 non-member carts × 2 brands.
-- **Phone:** all 240 checks pass. Nothing overflows and every fee value stays on one line.
-- **Touch:** all 96 button checks pass.
-- **Fee wording:** all 160 fee rows read as expected.
+Automated checks all pass: 28 contrast checks, 566 text-size checks, 246 phone checks, 102 touch checks and 164 fee-wording checks. The 82 banners are the 40 export carts for both brands, plus one synthetic test cart.
+
+### Before and after
+
+| Check | Before | After |
+| --- | --- | --- |
+| Tag contrast, DoorDash (`#FF3008` on `#FFF3F0`) | 3.40:1, fail | `#D42400`: 4.77:1, pass |
+| Tag contrast, Instacart (`#FF7009` on `#FAF1E5`) | 2.48:1, fail | `#B94D00`: 4.55:1, pass |
+| Button font size (both brands) | 13.33px (browser default), fail | 14px, pass |
+| Closest contrast pass (DoorDash button, white on `#EB1700`) | 4.51:1 | 4.51:1 (unchanged) |
+| Higher membership price | Shown as "No change", hid the higher price | Reads "Membership price $5.49, regular price $4.99" (tested with TEST-HIGHER) |
+| Phone and touch | Pass | Pass |
+
+The tag colors are the lightest versions found that pass. They are proposals for the brand team to approve, not final brand colors. The Instacart margin is small (4.55:1); a slightly darker shade would give more room.
+
+`--banner-accent` also sets the banner border, so the border darkens with the tag.
 
 ## Sign-off
 
-Status: **not ready to ship.** The tag fails contrast on both brands, and the buttons are below the text-size rule.
+Status: **automated checks pass; not ready to ship yet.** Three things still need a person: approving the tag colors, a screen-reader pass, and a check on a real phone.
 
 ### Covered
 
 - Both brands (DoorDash, Instacart), all 40 carts from the export, both membership states.
+- A synthetic test cart for a membership price above the original.
 - WCAG AA contrast for each text element, computed from rendered colors.
 - Minimum text sizes (this threshold is set in this README).
 - Phone widths of 320, 360 and 390px: no overflow, and each fee value on one line.
 - 24 x 24 px minimum for the button (WCAG 2.5.8 AA).
-- Fee wording for every fee row, checked against the expected sentence.
+- Fee wording for every fee row, including the higher-price case.
 
 ### Open items
 
 | # | Item | Owner |
 | --- | --- | --- |
-| 1 | Tag contrast fails on both brands (DoorDash about 3.4:1, Instacart about 2.5:1). Needs a darker tag color. This is a brand decision. | TBD |
-| 2 | Join and try buttons render at 13.33px, below the 14px rule (32 banners). Set `font-size: 14px` on the button. | TBD |
-| 3 | Screen-reader pass on the hand-check cart (`DoorDashCart06`), plus the "Was ... now ..." and "No change with membership" copy in general. | TBD |
-| 4 | Check on a real phone, not headless Chrome. | TBD |
-| 5 | A membership price above the original is shown as "No change" and hides the higher price. Decide the copy and add a case. | TBD |
+| 1 | Approve the proposed tag colors (`#D42400` DoorDash, `#B94D00` Instacart) or pick others. These change the brand stylesheets and are not yet merged. | TBD |
+| 2 | Screen-reader pass on the hand-check cart (`DoorDashCart06`), plus the "Was ... now ...", "No change with membership" and "Membership price ..., regular price ..." copy. | TBD |
+| 3 | Check on a real phone, not headless Chrome. | TBD |
+| 4 | Confirm the higher-price copy ("Membership price $Y, regular price $X") and that showing only the membership price is what shoppers should see. | TBD |
 
 ### Limits
 
 - Headless Chrome, not a real device.
 - The fee-wording check reads the text in the DOM. It doesn't test how a screen reader pronounces it.
+- The higher-price test uses a made-up cart, not a real shopper cart.
 
 ### Results workbook
 

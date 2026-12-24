@@ -69,6 +69,7 @@ export function MembershipSavingsBanner({
       </p>
       {fees.map((fee) => {
         const reduced = fee.membershipPrice < fee.originalPrice;
+        const higher = fee.membershipPrice > fee.originalPrice;
         return (
           <div key={fee.type} className="membership-savings-banner__row">
             <span className="membership-savings-banner__label">{FEE_LABELS[fee.type]}</span>
@@ -82,6 +83,14 @@ export function MembershipSavingsBanner({
                   <span className="membership-savings-banner__sr-only">now </span>
                   <span className="membership-savings-banner__new">
                     {formatPrice(fee.membershipPrice)}
+                  </span>
+                </>
+              ) : higher ? (
+                <>
+                  <span className="membership-savings-banner__sr-only">Membership price </span>
+                  {formatPrice(fee.membershipPrice)}
+                  <span className="membership-savings-banner__sr-only">
+                    , regular price {formatPrice(fee.originalPrice)}
                   </span>
                 </>
               ) : (
