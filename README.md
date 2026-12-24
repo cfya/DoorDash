@@ -98,3 +98,20 @@ A later commit changed only the original fee text colors:
 - Instacart: `#72767E` → `#6C6C7F`
 
 All other brand values remained as originally mapped.
+
+## How the 80 fee lines display
+
+`data/checkout_carts_export.csv` has 40 carts and 80 fee lines. Each line falls into one display group. The rule is applied per line, and both brands show the same groups.
+
+| Group | Lines | What you see | What a screen reader hears | Example |
+| --- | --- | --- | --- | --- |
+| Reduced | 57 | Struck-out original, new price (Free when $0) | "Was $3.99 now Free" | Cart-01 delivery, 3.99 to 0.00 |
+| Unchanged | 20 | Price only, no strike-out | "No change with membership: $3.15" | Cart-02 service, 3.15 to 3.15 |
+| Unchanged at $0 | 3 | Free only | "No change with membership: Free" | Cart-06 delivery, 0.00 to 0.00 |
+| Membership higher | 0 | Shows "No change" and hides the higher price (known gap, see below) | "No change with membership" | none in the export |
+
+Totals: 57 + 20 + 3 + 0 = 80. Of the 57 reduced lines, the new price is "Free" for the ones whose membership price is $0.
+
+The 80 lines look the same in both brands except for colors and the tag (DashPass+ or Instacart+).
+
+Known gap: a membership price above the original would fall into the "No change" group and hide the higher price. The export has no such line, so it is not shown in the stories.
