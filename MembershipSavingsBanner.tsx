@@ -21,16 +21,14 @@ export interface MembershipSavingsBannerProps {
 }
 
 // Per-brand copy. The component has no other brand branches.
-const BRAND_COPY: Record<Brand, { tag: string; cta: string; memberNote: string }> = {
+const BRAND_COPY: Record<Brand, { tag: string; cta: string }> = {
   doordash: {
     tag: 'DashPass+',
     cta: 'Try DashPass free',
-    memberNote: 'DashPass savings applied to this order.',
   },
   instacart: {
     tag: 'Instacart+',
     cta: 'Join Instacart+',
-    memberNote: 'Your Instacart+ benefits are applied.',
   },
 };
 
@@ -77,23 +75,29 @@ export function MembershipSavingsBanner({
             <span>
               {reduced ? (
                 <>
+                  <span className="membership-savings-banner__sr-only">Was </span>
                   <s className="membership-savings-banner__original">
-                    <span className="membership-savings-banner__sr-only">Was </span>
                     {formatPrice(fee.originalPrice)}
                   </s>{' '}
+                  <span className="membership-savings-banner__sr-only">now </span>
                   <span className="membership-savings-banner__new">
                     {formatPrice(fee.membershipPrice)}
                   </span>
                 </>
               ) : (
-                formatPrice(fee.originalPrice)
+                <>
+                  <span className="membership-savings-banner__sr-only">
+                    No change with membership:{' '}
+                  </span>
+                  {formatPrice(fee.originalPrice)}
+                </>
               )}
             </span>
           </div>
         );
       })}
       {isMember ? (
-        <p className="membership-savings-banner__note">{copy.memberNote}</p>
+        <p className="membership-savings-banner__note">{`${copy.tag} savings applied to this order.`}</p>
       ) : (
         <button type="button" className="membership-savings-banner__cta" onClick={onJoin}>
           {ctaLabel ?? copy.cta}

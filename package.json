@@ -1,0 +1,44 @@
+{
+  "name": "doordash-membership-banner",
+  "version": "1.0.0",
+  "description": "This repository contains the brand-specific CSS custom properties for the Checkout Membership Banner, based on the original Figma / Tokens Studio source of truth (exported 2026-12-03).",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cfya/doordash.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cfya/doordash/issues"
+  },
+  "homepage": "https://github.com/cfya/doordash#readme",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "storybook": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest",
+    "@types/node": "^22"
+  }
+}
