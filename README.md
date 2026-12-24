@@ -110,7 +110,7 @@ All other brand values remained as originally mapped.
 | Unchanged at $0 | 3 | Free only | "No change with membership: Free" | Cart-06 delivery, 0.00 to 0.00 |
 | Membership higher | 0 | Shows "No change" and hides the higher price (known gap, see below) | "No change with membership" | none in the export |
 
-Totals: 57 + 20 + 3 + 0 = 80. Of the 57 reduced lines, the new price is "Free" for the ones whose membership price is $0.
+Totals: 57 + 20 + 3 + 0 = 80. Of the 57 reduced lines, 28 end at $0, so the new price reads "Free".
 
 The 80 lines look the same in both brands except for colors and the tag (DashPass+ or Instacart+).
 
