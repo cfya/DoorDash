@@ -1,0 +1,88 @@
+PROMPTS AND NOTES: MembershipSavingsBanner assignment
+=====================================================
+
+PART 1: PROMPTS (verbatim, in order, from this chat)
+-----------------------------------------------------
+
+1. help me with this file.
+
+2. visualize it
+
+3. Using the shared variable names in the CSS is the right idea, so the banner never holds a hex. The first piece I still need is what goes into the banner from outside. List each input the merged banner takes, with a short name and one line on what it means, and include the brand one.
+
+4. Putting the shared copy first is the right order, since it keeps the tag, headline and CTA from needing their own if on brand. Open both legacy components and list their inputs side by side, like deliveryFee and serviceFee against InstacartFeeLine and membershipStatus. Then match the ones that mean the same thing.
+
+5. (Pasted the side-by-side table with the matches: Delivery fee, Service fee, Membership state, Original price, Membership price.) Then: Your side-by-side table shows the same five ideas under different names, and that's the hard part of the merge. Now list what both copies already do today that the merged banner must keep, like the member and non-member versions and the struck-out fees. Mark each one must-keep, can-change or can-drop.
+
+   Then: Must Keep -> Pass+ on each of the banner,
+   Must Keep -> Pass+ on each in the banner title instead of member ship and non membership versions in the respective banner of instacart and doordash.
+   Can Change -> The new fee of $0 represented as free as it is an accessibility thing.
+
+6. I love that you kept the struck-out fee and made "Free" an accessibility choice. Your brief now has everything Claude Code needs: your decisions, one shape for the inputs, and what both copies already do.
+   Next, have Claude Code merge the two copies into MembershipSavingsBanner and delete both old ones. Commit it to your public repo with README notes that include your prompt excerpt and checks,
+   Read this chat and do the needfull. my github account is cfya and https://github.com/cfya/DoorDash
+
+7. yes, yes
+
+8. do all the needfull yourseft i have attached github https://github.com/cfya/DoorDash
+
+9. CONTINUE I HAVE CONNECTED GITHUB
+
+10. Which carts have a fee that is already the same before and after?
+
+11. Set up Storybook for me with npm create storybook@latest (or pnpm --allow-build=esbuild create storybook@latest if this project uses pnpm, or yarn create storybook@latest if it uses yarn) and follow its instructions precisely
+
+12. Now open one cart's DoorDash story and its Instacart story next to each other
+
+13. make a banner from the sample data and you have all the code, for duplicate fee the rule should be defined for screen readers keep this in mind
+
+14. npm run storybook
+
+15. (Pasted the browser error: "This site can't be reached. localhost refused to connect. ERR_CONNECTION_REFUSED")
+
+16. The last line differs by more than the name, so treat it as a gap, not a brand choice. Our shared wording says "Pass+ savings applied to this order", so the Instacart version, "Your Instacart+ benefits are applied", is the one to fix.
+
+17. Write the report's brand-comparison section now with three lines:
+    1. What differs by brand (colors, tag name).
+    2. What gap you'll fix (the last-line copy).
+    3. What's identical (order, spoken sentence, strike-out).
+
+18. Which of those would you say is the one gap a review might call a bug?
+
+19. build all 80 cart previews in the github repo
+
+20. ai tooling folders not commited yet but preview should be merged to main
+
+21. upload my prompts too to the repo and also my notes as a text file from this chat for me for this assignment
+
+
+PART 2: NOTES (decisions made in this chat)
+--------------------------------------------
+
+Merge design
+- One MembershipSavingsBanner component replaces the two legacy banners (DoorDash DashPass and Instacart+).
+- Shared inputs: brand, membershipStatus, fees (type, originalPrice, membershipPrice), optional ctaLabel and onJoin.
+- Colors come only from CSS variables (doordash.css, instacart.css), selected by data-brand. No hex values in the component or its stylesheet.
+- Tags: "DashPass+" and "Instacart+", kept per brand.
+- Struck-out original fees are kept for both brands.
+- A $0 fee shows as "Free" for both brands (accessibility decision).
+- Savings = sum of max(original - membership, 0) across fees.
+
+Screen-reader rules
+- Reduced fee reads as "Was $X now Y" (the "now" was added after a review found it missing).
+- Unchanged fee reads as "No change with membership: $X".
+- Unchanged $0 fee reads as "No change with membership: Free".
+- Member note uses the shared wording for both brands: "[tag] savings applied to this order."
+
+Repo and process
+- Legacy TSX file (with both old components) was deleted. It remains in git history.
+- Work went on branch merge-membership-banner, then merged to main.
+- Storybook 11 with Vite and React 18, installed with npm.
+- Cart previews: 40 carts x 2 brands = 80 stories, generated from data/checkout_carts_export.csv by scripts/generate-cart-stories.js.
+- AI-tooling folders (.agents/, .claude/, skills-lock.json) are not committed.
+
+Open items
+- Story tests did not run: Playwright browser download was blocked in the sandbox. A system Chrome exists at /usr/bin/google-chrome.
+- Rendered previews have not been visually checked, and no screen-reader pass has been run.
+- Logic gap: if a membership price is higher than the original, the component shows "No change with membership" and hides the higher price. No cart in the export hits this case.
+- Licensing: the legacy code was copied from DoorDash and Instacart. Its removal does not remove it from git history.
