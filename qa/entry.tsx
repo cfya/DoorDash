@@ -20,6 +20,16 @@ for (const line of rows) {
   });
 }
 
+// Synthetic test cart, not from the export: a membership price above the original.
+carts.set('TEST-HIGHER', {
+  cartId: 'TEST-HIGHER',
+  status: 'non-member',
+  fees: [
+    { type: 'delivery', originalPrice: 4.99, membershipPrice: 5.49 },
+    { type: 'service', originalPrice: 3.0, membershipPrice: 2.0 },
+  ],
+});
+
 const out: { id: string; brand: string; status: string; scenario: string; fees: FeeLine[]; html: string }[] = [];
 for (const brand of ['doordash', 'instacart'] as const) {
   for (const cart of carts.values()) {
