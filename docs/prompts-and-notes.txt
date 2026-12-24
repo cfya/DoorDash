@@ -55,6 +55,10 @@ PART 1: PROMPTS (verbatim, in order, from this chat)
 
 21. upload my prompts too to the repo and also my notes as a text file from this chat for me for this assignment
 
+22. (Sent a screenshot of a review comment: the 80 previews were not documented in the README or in this file. Its suggested fix: sort the 80 fee lines by how they display, with a count and an example cart per group, then say how the lines look in both brands.)
+
+23. update
+
 
 PART 2: NOTES (decisions made in this chat)
 --------------------------------------------
@@ -81,8 +85,16 @@ Repo and process
 - Cart previews: 40 carts x 2 brands = 80 stories, generated from data/checkout_carts_export.csv by scripts/generate-cart-stories.js.
 - AI-tooling folders (.agents/, .claude/, skills-lock.json) are not committed.
 
+Fee-line groups (from data/checkout_carts_export.csv, also in README)
+- Reduced: 57 lines (28 of them end at $0 and read "Free").
+- Unchanged: 20 lines, read "No change with membership: $X".
+- Unchanged at $0: 3 lines, read "No change with membership: Free".
+- Membership higher: 0 lines in the export.
+- Total: 80.
+
 Open items
 - Story tests did not run: Playwright browser download was blocked in the sandbox. A system Chrome exists at /usr/bin/google-chrome.
 - Rendered previews have not been visually checked, and no screen-reader pass has been run.
+- The 80 cart previews are not yet documented in this file beyond the groups above; the README has the same groups.
 - Logic gap: if a membership price is higher than the original, the component shows "No change with membership" and hides the higher price. No cart in the export hits this case.
 - Licensing: the legacy code was copied from DoorDash and Instacart. Its removal does not remove it from git history.
