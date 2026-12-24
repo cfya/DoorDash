@@ -92,9 +92,11 @@ Fee-line groups (from data/checkout_carts_export.csv, also in README)
 - Membership higher: 0 lines in the export.
 - Total: 80.
 
-Open items
-- Story tests did not run: Playwright browser download was blocked in the sandbox. A system Chrome exists at /usr/bin/google-chrome.
-- Rendered previews have not been visually checked, and no screen-reader pass has been run.
-- The 80 cart previews are not yet documented in this file beyond the groups above; the README has the same groups.
-- Logic gap: if a membership price is higher than the original, the component shows "No change with membership" and hides the higher price. No cart in the export hits this case.
+Open items (as of the QA sign-off)
+- Not ready to ship: the tag fails contrast on both brands (DoorDash about 3.4:1, Instacart about 2.5:1).
+- The join and try buttons render at 13.33px, below the 14px rule (32 banners).
+- Screen-reader pass not done; the hand-check cart is DoorDashCart06 (see qa/README.md).
+- Real-phone check not done; QA used headless Chrome.
+- A membership price above the original shows "No change" and hides the higher price. No cart in the export hits this.
+- Story tests have not run in this sandbox (Playwright browser download blocked).
 - Licensing: the legacy code was copied from DoorDash and Instacart. Its removal does not remove it from git history.
