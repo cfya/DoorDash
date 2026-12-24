@@ -1,21 +1,32 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MembershipSavingsBanner } from '../MembershipSavingsBanner';
+import * as fs from 'fs';
+import * as path from 'path';
+import { MembershipSavingsBanner, FeeLine } from '../MembershipSavingsBanner';
 
-const SCENARIOS: Record<string, { type: 'delivery' | 'service'; originalPrice: number; membershipPrice: number }[]> = {
-  'Cart-01': [{ type: 'delivery', originalPrice: 3.99, membershipPrice: 0 }, { type: 'service', originalPrice: 4.27, membershipPrice: 1.42 }],
-  'Cart-23': [{ type: 'delivery', originalPrice: 4.99, membershipPrice: 4.99 }, { type: 'service', originalPrice: 8.76, membershipPrice: 2.92 }],
-  'Cart-06': [{ type: 'delivery', originalPrice: 0, membershipPrice: 0 }, { type: 'service', originalPrice: 3.88, membershipPrice: 1.29 }],
-  'Cart-16': [{ type: 'delivery', originalPrice: 5.99, membershipPrice: 0 }, { type: 'service', originalPrice: 12.4, membershipPrice: 4.13 }],
-};
-const out: { id: string; brand: string; status: string; scenario: string; html: string }[] = [];
-for (const brand of ['doordash', 'instacart'] as const)
-  for (const status of ['member', 'non-member'] as const)
-    for (const scenario of Object.keys(SCENARIOS)) {
-      const id = `${brand}|${status}|${scenario}`;
-      const html = renderToStaticMarkup(
-        React.createElement(MembershipSavingsBanner, { brand, membershipStatus: status, fees: SCENARIOS[scenario] }),
-      );
-      out.push({ id, brand, status, scenario, html });
-    }
+// Every cart in the export, rendered once per brand. Each cart has one membership state.
+type Cart = { cartId: string; status: 'member' | 'non-member'; fees: FeeLine[] };
+
+const csvPath = path.resolve(__dirname, '../data/checkout_carts_export.csv');
+const rows = fs.readFileSync(csvPath, 'utf8').trim().split('\n').slice(1);
+const carts = new Map<string, Cart>();
+for (const line of rows) {
+  const [cartId, status, feeType, original, membership] = line.split(',');
+  if (!carts.has(cartId)) carts.set(cartId, { cartId, status: status as Cart['status'], fees: [] });
+  carts.get(cartId)!.fees.push({
+    type: feeType === 'delivery_fee' ? 'delivery' : 'service',
+    originalPrice: Number(original),
+    membershipPrice: Number(membership),
+  });
+}
+
+const out: { id: string; brand: string; status: string; scenario: string; fees: FeeLine[]; html: string }[] = [];
+for (const brand of ['doordash', 'instacart'] as const) {
+  for (const cart of carts.values()) {
+    const html = renderToStaticMarkup(
+      React.createElement(MembershipSavingsBanner, { brand, membershipStatus: cart.status, fees: cart.fees }),
+    );
+    out.push({ id: `${brand}|${cart.status}|${cart.cartId}`, brand, status: cart.status, scenario: cart.cartId, fees: cart.fees, html });
+  }
+}
 process.stdout.write(JSON.stringify(out));
