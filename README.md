@@ -57,8 +57,15 @@ Instacart used nested `value` tokens in the Tokens Studio export:
 - [`instacart.css`](./instacart.css) — Instacart brand variables.
 - [`MembershipSavingsBanner.tsx`](./MembershipSavingsBanner.tsx) — one banner component for both brands.
 - [`MembershipSavingsBanner.css`](./MembershipSavingsBanner.css) — layout styles that read the shared variables.
+- [`data/checkout_carts_export.csv`](./data/checkout_carts_export.csv) — the 40 sample carts and their 80 fee lines.
+- [`scripts/generate-cart-stories.js`](./scripts/generate-cart-stories.js) — generates the cart stories from the CSV.
+- [`stories/CartPreviews.stories.tsx`](./stories/CartPreviews.stories.tsx) — 80 Storybook previews (40 carts × 2 brands), generated.
+- [`qa/`](./qa) — QA scripts, results workbook, and the QA README with sign-off status.
+- [`docs/prompts-and-notes.txt`](./docs/prompts-and-notes.txt) — prompts and decisions from the assignment.
 
 ## MembershipSavingsBanner
+
+See [`qa/README.md`](./qa/README.md) for the QA checks and sign-off status.
 
 This merges the two legacy banner components (DoorDash DashPass and Instacart+) into one component. The legacy TSX file was removed; it remains in git history.
 

@@ -1,23 +1,17 @@
 {
   "name": "doordash-membership-banner",
   "version": "1.0.0",
-  "description": "This repository contains the brand-specific CSS custom properties for the Checkout Membership Banner, based on the original Figma / Tokens Studio source of truth (exported 2026-12-03).",
+  "description": "Membership savings banner for DoorDash (DashPass+) and Instacart+ checkout.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test": "storybook tools test run",
+    "qa:render": "cd qa && ../node_modules/.bin/esbuild entry.tsx --bundle --platform=node --jsx=transform --jsx-factory=React.createElement --loader:.css=empty --external:react --external:react-dom --outfile=render.cjs && NODE_PATH=../node_modules node render.cjs > fixtures.json",
+    "qa:measure": "cd qa && node measure.js",
+    "qa:sheet": "cd qa && python3 build_sheet.py",
+    "cartstories": "node scripts/generate-cart-stories.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cfya/doordash.git"
-  },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/cfya/doordash/issues"
-  },
-  "homepage": "https://github.com/cfya/doordash#readme",
   "private": true,
   "dependencies": {
     "react": "^18.3.1",
